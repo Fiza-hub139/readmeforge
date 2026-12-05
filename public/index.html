@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReadmeForge</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+<style>
+:root{--bg:#f4f8ff;--panel:#fff;--line:#c9d6ec;--text:#070d1a;--mut:#46567a;--blue:#0b57d0;--blue2:#dbe8ff;--onblue:#fff;--field:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04070d;--panel:#0a0f1a;--line:#1e2a40;--text:#eef4ff;--mut:#8fa3c7;--blue:#3b8bff;--blue2:#0f2547;--onblue:#04070d;--field:#060a12}}
+:root[data-theme="dark"]{--bg:#04070d;--panel:#0a0f1a;--line:#1e2a40;--text:#eef4ff;--mut:#8fa3c7;--blue:#3b8bff;--blue2:#0f2547;--onblue:#04070d;--field:#060a12}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',Inter,sans-serif;margin:0}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+.logo{font-size:22px;font-weight:700}.logo b{color:var(--blue)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--mut);padding:8px 14px;font:500 13px Inter,sans-serif;cursor:pointer}
+.seg button.on{background:var(--blue);color:var(--onblue)}
+main{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:16px;padding:16px 20px;max-width:1600px;margin:auto}
+@media(max-width:980px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
+.card h2{font-size:15px;margin-bottom:10px}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px;font-weight:500}
+input,textarea,select{width:100%;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:13px Inter,sans-serif}
+textarea{resize:vertical;min-height:70px;font-family:'JetBrains Mono',monospace;font-size:12px}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 35%,transparent);border-color:var(--blue)}
+button{font:500 13px Inter,sans-serif}
+.btn{background:var(--blue);color:var(--onblue);border:1px solid var(--blue);border-radius:8px;padding:9px 14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--blue);color:var(--blue)}
+.btn.sm{padding:4px 9px;font-size:12px}.btn:disabled{opacity:.6;cursor:wait}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--blue);color:var(--blue);border-radius:99px;padding:2px 4px 2px 10px;font-size:12px;cursor:pointer;background:transparent}
+.chip.on{background:var(--blue);color:var(--onblue)}
+.chip i{font-style:normal;padding:0 5px;opacity:.8}
+.chip i:hover{opacity:1}
+details summary{cursor:pointer;font-weight:600;font-size:13px}
+.tog{display:flex;gap:8px;align-items:center;margin:10px 0;color:var(--text);font-size:13px}.tog input{width:auto}
+.muted{color:var(--mut);font-size:12px}
+.tabs{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+#md{min-height:520px;height:100%}
+.pv{border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:640px}
+.pvbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.gh{padding:18px 22px;font:15px/1.6 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;min-height:520px;overflow-wrap:anywhere}
+.gh.dark{background:#0d1117;color:#e6edf3;--b:#30363d;--c:#161b22;--l:#4493f8}
+.gh.light{background:#fff;color:#1f2328;--b:#d1d9e0;--c:#f6f8fa;--l:#0969da}
+.gh h1,.gh h2{border-bottom:1px solid var(--b);padding-bottom:.3em;margin:20px 0 14px}.gh h1{font-size:1.9em}.gh h2{font-size:1.4em}.gh h3{margin:18px 0 10px}
+.gh a{color:var(--l)}.gh code{background:var(--c);border:1px solid var(--b);border-radius:5px;padding:1px 5px;font:12.5px 'JetBrains Mono',monospace}
+.gh pre{background:var(--c);border:1px solid var(--b);border-radius:6px;padding:12px;overflow:auto}.gh pre code{border:0;padding:0;background:none}
+.gh blockquote{border-left:4px solid var(--b);margin:0;padding:0 14px;opacity:.85}
+.gh table{border-collapse:collapse}.gh th,.gh td{border:1px solid var(--b);padding:5px 12px}
+.pill{display:inline-block;background:#1f6feb;color:#fff;border-radius:4px;padding:1px 8px;font:600 11px Inter,sans-serif;margin:0 4px 4px 0}
+.cmp{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:640px;font:12px/1.5 'JetBrains Mono',monospace}
+.cmp div{padding:0 8px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:18px}
+.cmp .h{position:sticky;top:0;background:var(--panel);font:600 12px Inter;padding:6px 8px;border-bottom:1px solid var(--line)}
+.cmp .del{background:color-mix(in srgb,var(--mut) 22%,transparent);text-decoration:line-through;color:var(--mut)}
+.cmp .add{background:var(--blue2);color:var(--text)}
+.secs{display:flex;flex-direction:column;gap:6px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;border:1px solid var(--line);border-radius:7px;padding:6px 10px}
+ul.list{margin:6px 0 0;padding-left:18px}ul.list li{margin:3px 0}
+.warn{color:var(--blue)}.ok{color:var(--mut)}
+.status{font-size:12px;color:var(--mut)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Readme<b>Forge</b></div>
+  <div class="seg" id="modes"><button data-m="generate" class="on">Generate</button><button data-m="optimize">Optimize</button></div>
+  <span class="status" id="ai">Template mode</span>
+</header>
+<main>
+<section>
+  <div class="card" id="genBox">
+    <h2>Project details</h2>
+    <label for="name">Project name</label><input id="name" placeholder="taskflow">
+    <label for="summary">One-line summary</label><input id="summary" placeholder="A fast kanban board for small teams">
+    <label for="features">Key features (one per line)</label><textarea id="features" placeholder="Drag and drop boards&#10;Realtime sync&#10;REST API"></textarea>
+    <label for="install">Installation / run notes</label><textarea id="install" placeholder="npm install, then npm run dev"></textarea>
+    <div class="row"><div style="flex:1"><label for="license">License</label><select id="license"><option>MIT</option><option>Apache-2.0</option><option>GPL-3.0</option><option>ISC</option><option>Unlicense</option><option>None</option></select></div>
+    <div style="flex:1"><label for="depth">Depth and tone</label><select id="depth"><option value="min">Quick &amp; Minimal</option><option value="full">Thorough &amp; Open-Source Ready</option></select></div></div>
+  </div>
+  <div class="card hide" id="optBox">
+    <h2>Existing README</h2>
+    <textarea id="existing" style="min-height:160px" placeholder="Paste your README.md here"></textarea>
+    <div class="row" style="margin-top:8px"><button class="btn ghost sm" id="sample">Load sample messy README</button><label class="btn ghost sm" style="margin:0;cursor:pointer">Upload .md<input id="file" type="file" accept=".md,.txt,text/markdown" class="hide"></label></div>
+    <label for="goal">Optimization goal</label><select id="goal"><option value="clarity">Clarity &amp; Structure</option><option value="onboarding">Developer Onboarding</option><option value="portfolio">Open-Source / Portfolio Polish</option></select>
+    <label class="tog"><input type="checkbox" id="preserve" checked> Preserve custom content (commands, links, notes)</label>
+  </div>
+  <div class="card">
+    <h2>Detected keywords</h2>
+    <div class="chips" id="chips"></div>
+    <div class="row"><input id="kwAdd" placeholder="Add keyword" style="flex:1"><button class="btn ghost sm" id="kwBtn">Add</button></div>
+    <label for="preset">Project type preset</label>
+    <select id="preset"><option>Web App</option><option>Backend / API</option><option>CLI Tool</option><option>Library / Package</option></select>
+    <details style="margin-top:12px"><summary>Repo context / config paste</summary>
+      <textarea id="ctx" style="min-height:120px;margin-top:8px" placeholder="package.json, requirements.txt, folder tree, or notes"></textarea></details>
+  </div>
+  <button class="btn" id="go" style="width:100%;padding:12px">Generate README</button>
+  <details class="card" style="margin-top:14px"><summary>Last AI prompt</summary><pre id="prompt" class="muted" style="white-space:pre-wrap;max-height:220px;overflow:auto">Nothing sent yet.</pre></details>
+</section>
+<section>
+  <div class="card">
+    <div class="tabs">
+      <div class="seg" id="views"><button data-v="split" class="on">Editor</button><button data-v="diff" class="hide">Before / after</button></div>
+      <div class="row">
+        <label class="tog" style="margin:0"><input type="checkbox" id="badges" checked> Badges</label>
+        <button class="btn ghost sm" id="copy">Copy Markdown</button><button class="btn ghost sm" id="dl">Download README.md</button><button class="btn ghost sm" id="lic">Copy LICENSE</button>
+      </div>
+    </div>
+    <div id="splitV" class="split">
+      <textarea id="md" spellcheck="false" placeholder="Your README appears here. Fill in details and press Generate."></textarea>
+      <div><div class="pvbar"><span class="muted">GitHub preview</span><div class="seg" id="pvt"><button data-t="dark" class="on">Dark</button><button data-t="light">Light</button></div></div>
+      <div class="pv"><div class="gh dark" id="pv"></div></div></div>
+    </div>
+    <div id="diffV" class="hide"></div>
+    <div class="status" id="toast" style="margin-top:8px" aria-live="polite"></div>
+  </div>
+  <div class="split">
+    <div class="card hide" id="notesBox"><h2>What improved</h2><ul class="list" id="notes"></ul></div>
+    <div class="card"><h2>Missing info checklist</h2><ul class="list" id="warns" style="list-style:none;padding:0"></ul></div>
+  </div>
+  <div class="card"><h2>Section actions</h2><div class="secs" id="secs"><span class="muted">Sections appear once a README exists.</span></div></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KW=[['React',/\breact\b/i],['TypeScript',/typescript|\.tsx?\b/i],['JavaScript',/javascript/i],['Node.js',/node\.?js|\bnpm\b|express/i],['Next.js',/next\.?js/i],['Vue',/\bvue\b/i],['Tailwind',/tailwind/i],['Python',/python|\bpip\b|django|flask|fastapi/i],['Go',/\bgolang\b|go\.mod/i],['Rust',/\brust\b|cargo/i],['Docker',/docker/i],['REST API',/\brest(ful)?\b|endpoint|\bapi\b/i],['GraphQL',/graphql/i],['PostgreSQL',/postgres/i],['MongoDB',/mongo/i],['CLI',/\bcli\b|command[- ]line/i],['AI / LLM',/\bllm\b|openai|anthropic|gpt/i],['MIT',/\bmit\b/i]];
+const S={mode:'generate',detectedKeywords:[],activeKeywords:[],removed:new Set(),custom:new Set(),seen:new Set(),
+ preset:'Web App',depth:'min',goal:'clarity',preserveCustomContent:true,badges:true,theme:'dark',view:'split',
+ md:'',original:'',notes:[],warnings:[],existing:'',ctx:'',d:{name:'',summary:'',features:'',install:'',license:'MIT'},lastPrompt:''};
+const SAMPLE=`taskflow
+========
+taskflow is basically a really simple kanban app. its very fast.
+# features
+* drag and drop
+* realtime sync
+* REST api
+#Install
+\`\`\`
+npm install
+npm run dev
+\`\`\`
+how to use
+open http://localhost:3000 and just create a board.
+## contributing
+PRs welcome, see https://github.com/acme/taskflow/issues
+
+
+License: MIT
+`;
+/* ---------- prompt builders ---------- */
+const ctxLine=()=>`Keywords: ${S.activeKeywords.join(', ')||'none'}\nProject type: ${S.preset}\nRepo context:\n${S.ctx||'(none)'}`;
+const P={
+ generate:()=>`You are a senior technical writer. Write a complete GitHub README.md in GitHub-flavored Markdown.\nName: ${S.d.name||'my-project'}\nSummary: ${S.d.summary}\nFeatures:\n${S.d.features}\nInstall/run notes: ${S.d.install}\nLicense: ${S.d.license}\nDepth: ${S.depth==='full'?'Thorough, open-source ready (TOC, demo, config, contributing)':'Quick and minimal'}\n${ctxLine()}\nRules: use only commands supported by the context; mark unknowns as "TODO: ..." (never invent URLs or secrets). Output only Markdown.`,
+ optimize:()=>`Rewrite this README.md. Goal: ${{clarity:'clarity and structure',onboarding:'developer onboarding with a Quick Start',portfolio:'open-source / portfolio polish'}[S.goal]}.\n${S.preserveCustomContent?'Preserve all user-written commands, links and notes verbatim; only tighten wording and fix structure.':'You may rewrite wording freely but keep facts accurate.'}\n${ctxLine()}\nMark missing info as "TODO: ...". Output only Markdown.\n\n--- README ---\n${S.existing}`,
+ section:(h,act,body)=>`Section "${h}" of a README (${S.preset}; ${S.activeKeywords.join(', ')}).\nTask: ${{regen:'regenerate this section from scratch',concise:'make it more concise',expand:'expand it with useful detail'}[act]}.\nCurrent content:\n${body}\nReturn only the new section body in Markdown (no heading).`};
+const AI={async complete(prompt){try{const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});if(!r.ok)throw new Error(await r.text());const{text}=await r.json();$('#ai').textContent='Gemini connected';return String(text).replace(/^```(?:markdown|md)?\n|\n```\s*$/g,'').trim()}catch(e){console.warn('Gemini call failed, using template mode:',e);$('#ai').textContent='Template mode (Gemini error)';return null}}};
+/* ---------- keywords ---------- */
+function detect(){const t=[S.d.name,S.d.summary,S.d.features,S.d.install,S.ctx,S.existing].join('\n');
+ const found=KW.filter(([n,r])=>r.test(t)&&!S.removed.has(n)).map(x=>x[0]);
+ S.detectedKeywords=[...new Set([...found,...S.custom])];
+ found.forEach(n=>{if(!S.seen.has(n)){S.seen.add(n);S.activeKeywords.push(n)}});
+ S.activeKeywords=S.activeKeywords.filter(k=>S.detectedKeywords.includes(k));renderChips()}
+function renderChips(){const el=$('#chips');el.innerHTML=S.detectedKeywords.length?'':'<span class="muted">Keywords are detected as you type.</span>';
+ S.detectedKeywords.forEach(k=>{const c=document.createElement('span'),on=S.activeKeywords.includes(k);c.className='chip'+(on?' on':'');c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-pressed',on);
+  c.innerHTML=`${esc(k)}<i title="Remove">×</i>`;
+  c.onclick=e=>{if(e.target.tagName==='I'){S.removed.add(k);S.custom.delete(k);detect()}else{S.activeKeywords=on?S.activeKeywords.filter(x=>x!==k):[...S.activeKeywords,k];renderChips()}};
+  c.onkeydown=e=>{if(e.key==='Enter')c.click()};el.append(c)})}
+function addKw(){const v=$('#kwAdd').value.trim();if(!v)return;S.removed.delete(v);S.custom.add(v);S.seen.add(v);if(!S.activeKeywords.includes(v))S.activeKeywords.push(v);$('#kwAdd').value='';detect()}
+/* ---------- generation (fallback template engine) ---------- */
+function cmds(){const k=S.activeKeywords,ctx=S.ctx;let sc={};
+ try{sc=JSON.parse(ctx).scripts||{}}catch(e){const m=ctx.match(/"scripts"\s*:\s*\{([^}]*)\}/);if(m)m[1].replace(/"([\w:-]+)"\s*:/g,(_,n)=>sc[n]=1)}
+ const node=k.some(x=>/Node|React|Next|Vue|TypeScript|JavaScript/.test(x))||/package\.json|"dependencies"/.test(ctx),py=k.includes('Python')||/requirements|pyproject/.test(ctx);
+ let i=[],r=[];
+ if(node){i.push('npm install');r.push(sc.dev?'npm run dev':sc.start?'npm start':'npm run dev')}
+ else if(py){i.push('pip install -r requirements.txt');r.push('python main.py')}
+ else if(k.includes('Rust')){i.push('cargo build');r.push('cargo run')}
+ else if(k.includes('Go')){i.push('go mod download');r.push('go run .')}
+ if(k.includes('Docker'))r.push('docker compose up --build');
+ if(!i.length)i.push('# TODO: add install command');if(!r.length)r.push('# TODO: add run command');
+ return{i,r,t:sc.test?'npm test':null}}
+const slug=()=>(S.d.name||'my-project').toLowerCase().replace(/\s+/g,'-');
+const fence=(a,l='bash')=>'```'+l+'\n'+a.join('\n')+'\n```';
+const SEC={
+ Features:()=>{const f=S.d.features.split('\n').map(x=>x.replace(/^[-*\s]+/,'').trim()).filter(Boolean);return f.length?f.map(x=>'- '+x).join('\n'):'- TODO: list key features'},
+ 'Tech Stack':()=>S.activeKeywords.filter(k=>!['MIT','CLI'].includes(k)).map(k=>'- '+k).join('\n')||'- TODO: list the stack',
+ Demo:()=>'- Live demo: TODO: demo link\n- Screenshots: TODO: add screenshots',
+ Installation:()=>{const c=cmds(),pre=S.activeKeywords.includes('Python')?'Python 3.10+':S.activeKeywords.some(k=>/Node|React|Next|Vue|TypeScript/.test(k))?'Node.js 18+':null;
+  return`${pre?`**Prerequisites:** ${pre}${S.activeKeywords.includes('Docker')?', Docker (optional)':''}\n\n`:''}\`\`\`bash\ngit clone https://github.com/your-username/${slug()}.git\ncd ${slug()}\n${c.i.join('\n')}\n\`\`\`${S.d.install.trim()?'\n\n'+S.d.install.trim():''}`},
+ Usage:()=>{const c=cmds(),p=S.preset;
+  if(p==='CLI Tool')return fence([`${slug()} --help`,`${slug()} <command> [options]`]);
+  if(p==='Library / Package')return fence([S.activeKeywords.includes('Python')?`from ${slug().replace(/-/g,'_')} import main`:`import { main } from '${slug()}'`,'// TODO: add a minimal example'],S.activeKeywords.includes('Python')?'python':'js');
+  if(p==='Backend / API')return fence([...c.r,'','curl http://localhost:3000/api/health']);
+  return fence(c.r)+'\n\nThen open <http://localhost:3000>.'},
+ Configuration:()=>fence(['cp .env.example .env'])+'\n\nTODO: document `.env` values.',
+ Testing:()=>{const t=cmds().t;return fence([t||'# TODO: add test command'])},
+ Contributing:()=>'Contributions are welcome. Fork the repo, create a branch, and open a pull request.',
+ License:()=>S.d.license==='None'?'TODO: choose a license.':`Distributed under the ${S.d.license} License. See \`LICENSE\` for details.`};
+const ORDER={min:['Features','Installation','Usage','License'],full:['Demo','Features','Tech Stack','Installation','Usage','Configuration','Testing','Contributing','License']};
+const bdg=(l,v)=>`![${l}](https://img.shields.io/badge/${encodeURIComponent((l+'-'+v).replace(/-/g,'--').replace(' ','_')).replace('%2D','-')}?style=flat-square&color=1f6feb)`;
+function badgeLine(){const b=S.activeKeywords.filter(k=>k!=='MIT').slice(0,6).map(k=>`![${k}](https://img.shields.io/badge/${encodeURIComponent(k.replace(/-/g,'--').replace(/ /g,'_'))}-1f6feb?style=flat-square)`);
+ if(S.d.license!=='None')b.unshift(`![License: ${S.d.license}](https://img.shields.io/badge/License-${encodeURIComponent(S.d.license.replace(/-/g,'--'))}-1f6feb?style=flat-square)`);return b.join(' ')}
+function applyBadges(md){md=md.replace(/^(?:!\[[^\]]*\]\(https:\/\/img\.shields\.io[^)]*\)\s*)+$\n?\n?/gm,'');
+ if(!S.badges)return md;const i=md.search(/^# .*$/m);if(i<0)return md;const e=md.indexOf('\n',i);return md.slice(0,e+1)+'\n'+badgeLine()+'\n'+md.slice(e+1).replace(/^\n+/,'\n')}
+const toc=names=>names.map(n=>`- [${n}](#${n.toLowerCase().replace(/[^\w\s-]/g,'').replace(/\s+/g,'-')})`).join('\n');
+function genReadme(){const names=ORDER[S.depth];let o=['# '+(S.d.name||'my-project'),'',S.d.summary||'> TODO: add a one-line summary.',''];
+ if(S.depth==='full')o.push('## Table of Contents','',toc(names),'');
+ names.forEach(h=>o.push('## '+h,'',SEC[h](),''));
+ S.notes=[`Built ${names.length} sections for a ${S.preset} project`,`Used ${S.activeKeywords.length} active keywords to ground stack and commands`,'Added TODO markers where details are missing, instead of guessing'];
+ return o.join('\n')}
+/* ---------- optimization (fallback) ---------- */
+const CANON=[[/install|setup|set up|getting started/i,'Installation'],[/usage|how to use|run|example/i,'Usage'],[/feature/i,'Features'],[/contribut/i,'Contributing'],[/licen[cs]e/i,'License']];
+const RANK=['Features','Installation','Usage'];
+function split(md){const p=md.split(/^(?=## )/m);return{head:p[0].trim(),secs:p.slice(1).map(x=>{const i=x.indexOf('\n');return{h:x.slice(3,i<0?undefined:i).trim(),b:i<0?'':x.slice(i+1).trim()}})}}
+const join=({head,secs})=>[head,...secs.map(s=>`## ${s.h}\n\n${s.b}`)].join('\n\n')+'\n';
+function nonCode(t,fn){return t.split(/(```[\s\S]*?```)/).map(p=>p.startsWith('```')?p:fn(p)).join('')}
+function tidy(raw){let t=raw.replace(/\r\n/g,'\n').replace(/[ \t]+$/gm,'').replace(/^(.+)\n={3,}$/gm,'# $1').replace(/^(.+)\n-{3,}$/gm,'## $1');
+ const L=t.split('\n');let f=false,h1=false;
+ for(let i=0;i<L.length;i++){const l=L[i];
+  if(/^```/.test(l)){if(!f&&l.trim()==='```')L[i]='```'+(/^(\$|npm|npx|yarn|pip|git|cd |docker|python|node|curl|cargo|go )/.test(L[i+1]||'')?'bash':'text');f=!f;continue}
+  if(f)continue;
+  L[i]=l.replace(/^(#{1,6})([^#\s])/,'$1 $2').replace(/^(\s*)\*\s+/,'$1- ');
+  if(/^# /.test(L[i])){if(h1)L[i]='#'+L[i];h1=true}}
+ return L.join('\n').replace(/\n{3,}/g,'\n\n').trim()+'\n'}
+const upFirst=s=>s.replace(/^[a-z]/,c=>c.toUpperCase());
+function optimize(){const n=[];let t=tidy(S.existing);n.push('Normalized heading levels, bullet style, and code fence languages');
+ let{head,secs}=split(t);
+ if(!/^# /m.test(head)){head='# '+(S.d.name||'Untitled project')+'\n\n'+head;n.push('Added a top-level title')}
+ secs.forEach(s=>{const c=CANON.find(([r])=>r.test(s.h));s.h=c?c[1]:upFirst(s.h)});
+ const rk=h=>{const i=RANK.indexOf(h);return h==='Contributing'?50:h==='License'?60:i<0?10:i};
+ const before=secs.map(s=>s.h).join();secs.sort((a,b)=>rk(a.h)-rk(b.h));if(before!==secs.map(s=>s.h).join())n.push('Reordered sections into a standard flow: features, install, usage, then community');
+ if(!S.preserveCustomContent){const tight=x=>nonCode(x,p=>p.replace(/\b(basically|simply|really|just|very)\s+/gi,'').replace(/\bIn order to\b/g,'To').replace(/^([a-z])/gm,c=>c.toUpperCase()).replace(/(^|\.\s+)([a-z])/g,(_,a,b)=>a+b.toUpperCase()));head=tight(head);secs.forEach(s=>s.b=tight(s.b));n.push('Tightened filler words and fixed sentence casing')}
+ else n.push('Preserved your commands, links, and custom notes');
+ const has=h=>secs.some(s=>s.h===h),add=(h,b,front)=>{secs[front?'unshift':'push']({h,b})};
+ if(!/^[^#!\s>-].*/m.test(head.replace(/^# .*$/m,'')))head=head.replace(/^(# .*)$/m,'$1\n\n> TODO: add a one-line summary.'),n.push('Added a summary placeholder under the title');
+ if(S.goal==='onboarding'&&!has('Quick Start')){const c=cmds(),code=(secs.find(s=>s.h==='Installation')||{b:''}).b.match(/```[\s\S]*?```/);add('Quick Start',code?code[0]:fence([...c.i,...c.r]),true);n.push('Added a Quick Start so a new developer can run the project in one block')}
+ if(S.goal==='portfolio'){if(!has('Demo')){secs.unshift({h:'Demo',b:SEC.Demo()});n.push('Added Demo and Screenshots placeholders')}
+  if(!has('Contributing')){add('Contributing',SEC.Contributing());n.push('Added a Contributing section')}
+  if(!has('License')){add('License',SEC.License());n.push('Added a License section')}}
+ let out=join({head,secs});
+ if(S.goal==='portfolio'){out=out.replace(/^(## )/m,'## Table of Contents\n\n'+toc(secs.map(s=>s.h))+'\n\n$1');n.push('Added a table of contents')}
+ S.notes=n;return out}
+/* ---------- warnings, preview, diff ---------- */
+const CHECKS=[['Repository URL (replace your-username)',/your-username/],['Demo link',/TODO:? ?demo/i],['Screenshots',/TODO:? ?(add )?screenshots/i],['.env values',/TODO:? ?document `?\.env|YOUR_[A-Z_]+/],['Other TODO items',/TODO:(?! ?(demo|add screenshots|document))/i]];
+function renderWarns(){S.warnings=CHECKS.filter(([,r])=>r.test(S.md)).map(c=>c[0]);
+ $('#warns').innerHTML=S.md?(S.warnings.length?S.warnings.map(w=>`<li class="warn">☐ ${esc(w)}</li>`).join(''):'<li class="ok">☑ No placeholders left. Ready to publish.</li>'):'<li class="muted">Runs after you generate.</li>'}
+function renderPreview(){let h=marked.parse(S.md||'',{mangle:false,headerIds:false}).replace(/<script[\s\S]*?<\/script>/gi,'');const pv=$('#pv');pv.innerHTML=h;
+ pv.querySelectorAll('img').forEach(i=>{const s=document.createElement('span');s.className='pill';s.textContent=i.alt||'image';i.replaceWith(s)});
+ pv.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'})}
+function renderSecs(){const{secs}=split(S.md),el=$('#secs');if(!S.md.trim()||!secs.length){el.innerHTML='<span class="muted">Sections appear once a README has ## headings.</span>';return}
+ el.innerHTML='';secs.forEach((s,i)=>{const d=document.createElement('div');d.className='sec';d.innerHTML=`<b>${esc(s.h)}</b><span class="row">${[['regen','Regenerate'],['concise','Make concise'],['expand','Expand']].map(([a,l])=>`<button class="btn ghost sm" data-a="${a}">${l}</button>`).join('')}</span>`;
+  d.querySelectorAll('button').forEach(b=>b.onclick=()=>secAct(i,b.dataset.a,b));el.append(d)})}
+function lineDiff(a,b){const A=a.split('\n'),B=b.split('\n'),n=A.length,m=B.length;if(n*m>3e6)return[...A.map(l=>['-',l]),...B.map(l=>['+',l])];
+ const dp=Array.from({length:n+1},()=>new Uint16Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=A[i]===B[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+ const o=[];let i=0,j=0;while(i<n&&j<m){if(A[i]===B[j]){o.push(['=',A[i]]);i++;j++}else if(dp[i+1][j]>=dp[i][j+1])o.push(['-',A[i++]]);else o.push(['+',B[j++]])}
+ while(i<n)o.push(['-',A[i++]]);while(j<m)o.push(['+',B[j++]]);return o}
+function renderDiff(){const rows=lineDiff(S.original.trim(),S.md.trim());let h='<div class="cmp"><div class="h">Before</div><div class="h">After</div>';
+ rows.forEach(([t,l])=>{h+=t==='='?`<div>${esc(l)}</div><div>${esc(l)}</div>`:t==='-'?`<div class="del">${esc(l)}</div><div></div>`:`<div></div><div class="add">${esc(l)}</div>`});$('#diffV').innerHTML=h+'</div>'}
+function renderNotes(){$('#notesBox').classList.toggle('hide',!S.notes.length);$('#notes').innerHTML=S.notes.map(x=>`<li>${esc(x)}</li>`).join('')}
+function refresh(full=true){$('#md').value=S.md;renderPreview();renderWarns();if(full){renderSecs();renderNotes()}if(S.view==='diff')renderDiff()}
+/* ---------- actions ---------- */
+const toast=m=>{$('#toast').textContent=m;setTimeout(()=>{if($('#toast').textContent===m)$('#toast').textContent=''},3500)};
+async function run(){const b=$('#go');b.disabled=true;b.textContent='Working…';
+ const gen=S.mode==='generate';if(!gen&&!S.existing.trim()){toast('Paste or upload a README first.');b.disabled=false;b.textContent='Optimize README';return}
+ const prompt=gen?P.generate():P.optimize();S.lastPrompt=prompt;$('#prompt').textContent=prompt;
+ const ai=await AI.complete(prompt);S.original=gen?'':S.existing;
+ let md=ai||(gen?genReadme():optimize());if(ai)S.notes=gen?['Written by Claude from your details and keywords']:['Rewritten by Claude for your chosen goal','Compare with the original in Before / after'];
+ S.md=applyBadges(md.endsWith('\n')?md:md+'\n');
+ $('#views [data-v=diff]').classList.toggle('hide',gen);if(gen)setView('split');
+ refresh();b.disabled=false;b.textContent=gen?'Regenerate README':'Optimize again'}
+async function secAct(i,act,btn){const parts=split(S.md),s=parts.secs[i];btn.disabled=true;
+ const p=P.section(s.h,act,s.b);S.lastPrompt=p;$('#prompt').textContent=p;const ai=await AI.complete(p);
+ if(ai)s.b=ai;else if(act==='regen')s.b=SEC[s.h]&&S.mode==='generate'?SEC[s.h]():nonCode(s.b,x=>x.replace(/\b(basically|simply|really|just)\s+/gi,''));
+ else if(act==='concise')s.b=s.b.split(/(```[\s\S]*?```)/).map(x=>x.startsWith('```')?x:x.split('\n\n').map(q=>/^\s*[-*] /.test(q)?q.split('\n').slice(0,4).join('\n'):q.replace(/([.!?])\s+[\s\S]*$/,'$1')).join('\n\n')).join('');
+ else s.b+='\n\n'+({Installation:'> Tip: if installation fails, delete `node_modules` or your virtualenv and retry. TODO: add troubleshooting notes.',Usage:'### Examples\n\nTODO: add a realistic example with expected output.',Features:'- TODO: add one more standout feature'}[s.h]||'TODO: add more detail about '+s.h.toLowerCase()+'.');
+ S.md=applyBadges(join(parts));refresh(false);renderSecs();btn.disabled=false;toast(`${s.h} updated.`)}
+function setMode(m){S.mode=m;document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#genBox').classList.toggle('hide',m!=='generate');$('#optBox').classList.toggle('hide',m!=='optimize');$('#go').textContent=m==='generate'?'Generate README':'Optimize README';detect()}
+function setView(v){S.view=v;document.querySelectorAll('#views button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#splitV').classList.toggle('hide',v!=='split');$('#diffV').classList.toggle('hide',v!=='diff');if(v==='diff')renderDiff()}
+function copyText(t){return navigator.clipboard?.writeText(t).catch(()=>fallback(t))||fallback(t)}
+function fallback(t){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+const LIC={MIT:y=>`MIT License\n\nCopyright (c) ${y} YOUR NAME\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n`};
+const licText=()=>{const l=S.d.license,y=new Date().getFullYear();return LIC[l]?LIC[l](y):l==='None'?'':`Copyright (c) ${y} YOUR NAME\n\nLicensed under the ${l} license. Paste the full official text from https://choosealicense.com/ into a LICENSE file.\n`};
+/* ---------- wiring ---------- */
+[['name'],['summary'],['features'],['install'],['license']].forEach(([k])=>$('#'+k).addEventListener('input',e=>{S.d[k]=e.target.value;detect()}));
+$('#ctx').oninput=e=>{S.ctx=e.target.value;detect()};
+$('#existing').oninput=e=>{S.existing=e.target.value;detect()};
+$('#preset').onchange=e=>S.preset=e.target.value;$('#depth').onchange=e=>S.depth=e.target.value;$('#goal').onchange=e=>S.goal=e.target.value;
+$('#preserve').onchange=e=>S.preserveCustomContent=e.target.checked;
+$('#badges').onchange=e=>{S.badges=e.target.checked;S.md=applyBadges(S.md);refresh(false)};
+$('#md').oninput=e=>{S.md=e.target.value;renderPreview();renderWarns();clearTimeout(window._t);window._t=setTimeout(()=>{renderSecs();if(S.view==='diff')renderDiff()},400)};
+$('#sample').onclick=()=>{$('#existing').value=SAMPLE;S.existing=SAMPLE;detect()};
+$('#file').onchange=async e=>{const f=e.target.files[0];if(!f)return;S.existing=await f.text();$('#existing').value=S.existing;detect()};
+$('#kwBtn').onclick=addKw;$('#kwAdd').onkeydown=e=>{if(e.key==='Enter')addKw()};
+$('#go').onclick=run;
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+document.querySelectorAll('#pvt button').forEach(b=>b.onclick=()=>{S.theme=b.dataset.t;document.querySelectorAll('#pvt button').forEach(x=>x.classList.toggle('on',x===b));$('#pv').className='gh '+S.theme});
+$('#copy').onclick=async()=>{await copyText(S.md);toast('Markdown copied.')};
+$('#lic').onclick=async()=>{const t=licText();if(!t){toast('Pick a license first.');return}await copyText(t);toast(S.d.license+' LICENSE copied.')};
+$('#dl').onclick=async()=>{try{const d=await window.claude?.use('downloads');if(d){await d.save({filename:'README.md',data:new Blob([S.md],{type:'text/markdown'})});toast('Saved README.md.');return}}catch(e){if(e&&e.code==='not_granted'||e&&/declin/i.test(e.message||''))return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([S.md],{type:'text/markdown'}));a.download='README.md';document.body.append(a);a.click();a.remove();toast('Saved README.md.')};
+fetch('/api/health').then(r=>r.json()).then(h=>{$('#ai').textContent=h.gemini?'Gemini ready ('+h.model+')':'Template mode (no API key)'}).catch(()=>{$('#ai').textContent='Template mode (open via server)'});
+detect();refresh();
+</script>
+</body>
+</html>
